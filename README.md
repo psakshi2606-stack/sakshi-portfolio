@@ -1,5 +1,7 @@
 # Sakshi Pasunuri — Personal Portfolio
 
+🌐 **Live Website:** [https://psakshi2606-stack.github.io/sakshi-portfolio/](https://psakshi2606-stack.github.io/sakshi-portfolio/)
+
 A responsive, dark-themed personal portfolio website built with plain HTML, CSS and JavaScript.
 
 ## Files
