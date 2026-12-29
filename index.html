@@ -28,6 +28,39 @@
 .chip:hover{transform:translateY(-2px);box-shadow:0 5px 10px #19251f12}
 @media(prefers-reduced-motion:reduce){.profile,.project,.button,.chip{transition:none!important;transform:none!important}}
 
+
+/* Full-page 3D art direction */
+:root{--depth-shadow:0 24px 55px rgba(25,37,31,.12)}
+body{background:radial-gradient(ellipse at 82% 12%,#dce7dc 0,transparent 28%),radial-gradient(ellipse at 5% 52%,#e8e7dc 0,transparent 25%),var(--bg);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.26;background-image:linear-gradient(30deg,transparent 49.5%,#6d806f20 50%,transparent 50.5%),linear-gradient(150deg,transparent 49.5%,#6d806f18 50%,transparent 50.5%);background-size:72px 72px;mask-image:linear-gradient(to bottom,black,transparent 80%)}
+.nav{box-shadow:0 5px 25px #19251f08}
+.hero{perspective:1500px;transform-style:preserve-3d}
+.hero>div:first-child{transform:translateZ(35px)}
+.hero h1{ text-shadow:0 2px 0 #245b4510,0 12px 30px #245b4510}
+.profile{background:#f8f8f3;border:1px solid #d9e0d6;padding:14px;box-shadow:12px 15px 0 #245b4510,var(--depth-shadow);border-radius:3px}
+.profile:before{inset:14px -13px -13px 14px;border:1px solid #245b4540}
+.portrait{background:linear-gradient(145deg,#e9eee5,#d9e4d9);border-radius:2px}
+section{position:relative;transform-style:preserve-3d}
+.sectionhead{transform-style:preserve-3d}
+.sectionhead>div:last-child{transform:translateZ(16px)}
+.projectgrid{perspective:1600px;transform-style:preserve-3d}
+.project{border-radius:3px;box-shadow:0 2px 0 #fff inset,0 8px 0 #245b4508,0 22px 40px #19251f0d;transform-style:preserve-3d;backface-visibility:hidden}
+.project:before{content:"";position:absolute;left:12px;right:12px;bottom:-7px;height:7px;background:#cbd5ca;transform:skewX(-35deg);transform-origin:top;opacity:.75}
+.project h3{transform:translateZ(25px)}
+.project p{transform:translateZ(16px)}
+.projecttop,.projectfoot{transform:translateZ(18px)}
+.group{transform-style:preserve-3d}
+.chip{background:linear-gradient(145deg,#fff,#edf0e9);box-shadow:0 3px 0 #d5ddd3,0 5px 12px #19251f09}
+.focusgrid{perspective:1000px}
+.focus{transform:translateZ(10px);transition:transform .25s ease,background .25s ease}
+.focus:hover{transform:translateZ(24px) translateY(-5px);background:#ffffff50}
+.contactbox{position:relative;transform-style:preserve-3d;box-shadow:0 9px 0 #163c2d,0 25px 45px #19251f20;border:1px solid #376d56}
+.contactbox>div{transform:translateZ(22px)}
+.contactbuttons a{transition:transform .2s,box-shadow .2s}
+footer{position:relative}
+@media(max-width:760px){body{background-attachment:scroll}.profile{box-shadow:0 8px 24px #19251f12}.project:before{display:none}.focus:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.focus,.project,.profile{transform:none!important}}
+
 </style></head><body>
 <header class="nav"><div class="wrap navin"><a class="brand" href="#top">SAKSHI <b> / PORTFOLIO</b></a><button class="menu" id="menu" aria-expanded="false">MENU</button><nav class="links" id="links"><a href="#about">About</a><a href="#skills">Expertise</a><a href="#work">Selected work</a><a class="contactlink" href="#contact">Contact ↗</a></nav></div></header>
 <main id="top"><div class="wrap hero"><div><div class="eyebrow">Computer Science · AI &amp; Machine Learning · Class of 2027</div><h1>Curious by nature.<span>Driven to build.</span></h1><p class="intro">I’m Sakshi Pasunuri, a computer science student exploring data analytics, intelligent systems and practical software development.</p><div class="actions"><a class="button" href="#work">Explore my work ↗</a><a class="underlink" href="https://www.linkedin.com/in/pasunuri-sakshi-883380241/" target="_blank" rel="noreferrer">Connect on LinkedIn</a></div></div><aside class="profile"><div class="portrait"><div class="initials">SP</div><small>SAKSHI PASUNURI · PORTFOLIO</small></div><h2>Student · Analyst in progress · Builder</h2><p>Bringing analytical thinking and technology together to solve practical problems.</p><div class="profilemeta"><span>Hyderabad, India</span><span>2027 graduate</span></div></aside></div>
@@ -50,4 +83,18 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches && window.matc
 const tilt=(el,max=7)=>{el.addEventListener('pointermove',ev=>{const b=el.getBoundingClientRect(),x=(ev.clientX-b.left)/b.width-.5,y=(ev.clientY-b.top)/b.height-.5;el.style.transform='perspective(900px) rotateX('+(-y*max)+'deg) rotateY('+(x*max)+'deg) translateY(-3px)'});el.addEventListener('pointerleave',()=>{el.style.transform=''})};
 document.querySelectorAll('.profile').forEach(el=>tilt(el,5));
 document.querySelectorAll('.project').forEach(el=>tilt(el,3));
-}</script></body></html>
+}
+// Page-wide pointer depth: the whole composition responds gently, not just the portrait.
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches && window.matchMedia('(pointer:fine)').matches){
+ const sections=[...document.querySelectorAll('.hero,.sectionhead,.aboutcopy,.education>div:last-child,.group,.project,.focus,.contactbox')];
+ sections.forEach(el=>{
+  el.addEventListener('pointermove',ev=>{
+   const r=el.getBoundingClientRect(),px=(ev.clientX-r.left)/r.width-.5,py=(ev.clientY-r.top)/r.height-.5;
+   const max=el.classList.contains('project')?4:el.classList.contains('hero')?1.4:1.8;
+   el.style.transform='perspective(1100px) rotateX('+(-py*max)+'deg) rotateY('+(px*max)+'deg) translateZ(5px)';
+  });
+  el.addEventListener('pointerleave',()=>{el.style.transform=''});
+ });
+}
+
+</script></body></html>
