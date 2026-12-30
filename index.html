@@ -127,9 +127,70 @@ footer{color:#AAB5D0}
 }
 @media(prefers-reduced-motion:reduce){.hero>div:first-child{animation:none!important}*{scroll-behavior:auto!important;transition:none!important}}
 
+
+/* Portfolio polish pass: clear hierarchy, calmer surfaces, accessible focus */
+:root{--bg:#0B1020;--ink:#F1F5FF;--muted:#AAB5D0;--line:#293451;--green:#7C9CFF;--lime:#5EEAD4}
+body{background:#0B1020!important}
+.wrap{width:min(1160px,calc(100% - 64px))}
+.nav{height:76px}
+.brand{font-size:1.08rem;letter-spacing:-.025em}
+.links{gap:30px;font-size:.82rem}
+.hero{min-height:560px;padding:88px 0 72px;grid-template-columns:minmax(0,1fr) 300px;gap:72px;align-items:center}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid #344466;border-radius:999px;background:#161E38;color:#AFC2FF!important;letter-spacing:.09em}
+.hero .eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:#5EEAD4;box-shadow:0 0 12px #5EEAD480}
+.hero h1{font-size:clamp(3.4rem,6.8vw,5.8rem);line-height:1.02;letter-spacing:-.055em;max-width:760px;margin:26px 0 20px}
+.hero h1 span{display:inline;color:#7C9CFF}
+.intro{font-size:1.05rem;line-height:1.8;max-width:540px}
+.actions{gap:18px;flex-wrap:wrap}
+.button{padding:13px 19px;border-radius:7px}
+.underlink{padding:8px 0}
+.profile{padding:18px!important;border-radius:14px!important;background:linear-gradient(155deg,#1B2745,#141C34)!important}
+.portrait{height:205px;border-radius:9px!important;background:linear-gradient(145deg,#24345A,#17233E)!important}
+.initials{font-size:4.5rem}
+.profile h2{font-size:1.1rem;margin-top:18px}
+.profilemeta{font-size:.58rem}
+.strip{padding:18px 0;letter-spacing:.1em}
+section{padding:94px 0}
+.sectionhead{grid-template-columns:155px minmax(0,1fr);gap:38px;margin-bottom:44px}
+h2.heading{font-size:clamp(2.3rem,4.4vw,3.7rem);max-width:760px}
+.sub{font-size:.96rem;line-height:1.8}
+.about,.skillgrid{grid-template-columns:155px minmax(0,1fr);gap:38px}
+.aboutcopy{font-size:1.12rem;line-height:1.9}
+.groups{gap:0 42px}
+.group{padding:21px 0}
+.chip{padding:7px 11px;border-radius:7px}
+.projectgrid{gap:18px}
+.project{padding:27px;min-height:285px;border-radius:13px!important;background:linear-gradient(150deg,#1A2542,#141C33)!important}
+.project h3{font-size:1.75rem;margin:39px 0 11px}
+.project p{line-height:1.8;font-size:.88rem}
+.projectfoot{padding-top:17px}
+.project a{display:inline-flex;align-items:center;gap:7px}
+.focusgrid{border-radius:10px}
+.focus{padding:26px 24px 27px 0}
+.contactbox{padding:44px;border-radius:14px!important;background:linear-gradient(130deg,#192746,#141C33)!important}
+.contactbox h2{max-width:560px}
+.contactbuttons a{border-radius:7px}
+footer{padding:28px 0}
+a:focus-visible,button:focus-visible{outline:2px solid #5EEAD4;outline-offset:4px;border-radius:4px}
+@media(max-width:760px){
+ .wrap{width:calc(100% - 38px)}
+ .hero{padding:68px 0 54px;gap:34px}
+ .hero h1{font-size:clamp(2.8rem,12vw,4.2rem);line-height:1.04;margin:23px 0 17px}
+ .hero .eyebrow{font-size:.58rem;letter-spacing:.06em}
+ .profile{max-width:100%}
+ section{padding:68px 0}
+ .sectionhead,.about,.skillgrid{grid-template-columns:1fr;gap:14px}
+ .sectionhead{margin-bottom:30px}
+ .projectgrid{gap:13px}
+ .project{padding:22px;min-height:250px}
+ .project h3{margin-top:29px}
+ .contactbox{padding:27px}
+}
+@media(max-width:420px){.hero h1{font-size:2.65rem}.actions{gap:13px}.button{width:100%;text-align:center}}
+
 </style></head><body>
 <header class="nav"><div class="wrap navin"><a class="brand" href="#top">SAKSHI <b> / PORTFOLIO</b></a><button class="menu" id="menu" aria-expanded="false">MENU</button><nav class="links" id="links"><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Expertise</a><a href="#work">Selected work</a><a class="contactlink" href="#contact">Contact ↗</a></nav></div></header>
-<main id="top"><div class="wrap hero"><div><div class="eyebrow">Computer Science · AI &amp; Machine Learning · Class of 2027</div><h1>Data Analyst and AI/ML intern candidate · SQL, Python, Power BI · CGPA 9.83 · Class of 2027</h1><p class="intro">I’m Sakshi Pasunuri, a computer science student building practical data and AI solutions.</p><div class="actions"><a class="button" href="#work">Explore my work ↗</a><a class="underlink" href="mailto:pasunuri.sakshi2606@gmail.com">Email me</a><a class="underlink" href="https://www.linkedin.com/in/pasunuri-sakshi-883380241/" target="_blank" rel="noreferrer">LinkedIn</a></div></div><aside class="profile"><div class="portrait"><div class="initials">SP</div><small>SAKSHI PASUNURI · PORTFOLIO</small></div><h2>Student · Analyst in progress · Builder</h2><p>Bringing analytical thinking and technology together to solve practical problems.</p><div class="profilemeta"><span>Hyderabad, India</span><span>2027 graduate</span></div></aside></div>
+<main id="top"><div class="wrap hero"><div><div class="eyebrow">Computer Science · AI &amp; Machine Learning · Class of 2027</div><h1>Data Analyst <span>&amp; AI/ML</span> Enthusiast</h1><p class="intro">I’m Sakshi Pasunuri, a computer science student building practical data and AI solutions.</p><div class="actions"><a class="button" href="#work">Explore my work ↗</a><a class="underlink" href="mailto:pasunuri.sakshi2606@gmail.com">Email me</a><a class="underlink" href="https://www.linkedin.com/in/pasunuri-sakshi-883380241/" target="_blank" rel="noreferrer">LinkedIn</a></div></div><aside class="profile"><div class="portrait"><div class="initials">SP</div><small>SAKSHI PASUNURI · PORTFOLIO</small></div><h2>Student · Analyst in progress · Builder</h2><p>Bringing analytical thinking and technology together to solve practical problems.</p><div class="profilemeta"><span>Hyderabad, India</span><span>2027 graduate</span></div></aside></div>
 <div class="wrap strip"><span>Data &amp; insights</span><span>Applied AI</span><span>Software projects</span><span>Continuous learning</span></div>
 <section id="about"><div class="wrap"><div class="sectionhead"><div class="num">01 / ABOUT</div><div><h2 class="heading">A considered approach to solving practical problems.</h2><p class="sub">I enjoy understanding how things work, finding patterns in information and turning ideas into useful outcomes.</p></div></div><div class="about"><div class="side-label">A little about<br>my journey</div><div class="aboutcopy">I’m pursuing a <strong>BS in Computer Science (AI &amp; ML)</strong> at Chaitanya (Deemed to be University). Through academic and independent projects, I’ve explored data analytics, machine learning and application development. I’m especially interested in work that combines structured problem-solving with clear, human-friendly experiences. I’m continuing to strengthen my technical foundation and learn from real-world challenges.</div></div><div class="education"><div class="num">EDUCATION</div><div><h3>BS — Computer Science (AI &amp; ML)</h3><p>Chaitanya (Deemed to be University)</p><div class="date">2023 — EXPECTED MAY 2027 · CGPA 9.83</div></div></div></div></section>
 <section id="experience"><div class="wrap"><div class="sectionhead"><div class="num">02 / EXPERIENCE</div><div><h2 class="heading">Experience that shaped how I work.</h2><p class="sub">Applied AI exposure and customer-facing operations experience.</p></div></div><div class="education"><div class="num">16–30 AUG 2026</div><div><h3>Artificial Intelligence Intern — InAmigos Foundation</h3><p>Completed a 15-day internship involving practical tasks focused on AI tools, prompting, awareness initiatives and AI-for-social-impact concepts.</p></div></div><div class="education"><div class="num">MAR–AUG 2023</div><div><h3>Customer Service Operator — Jagruthi Weekly Magazine</h3><p>Managed inbound and outbound customer calls, maintained accurate customer records through data entry, and resolved customer queries in a high-volume environment.</p></div></div></div></section><section id="skills"><div class="wrap"><div class="sectionhead"><div class="num">02 / EXPERTISE</div><div><h2 class="heading">A growing toolkit for turning ideas into working solutions.</h2><p class="sub">Skills across analytics, programming, AI and application development.</p></div></div><div class="skillgrid"><div class="side-label">Technical toolkit<br>Current learning</div><div class="groups"><div class="group"><h3>Data &amp; analytics</h3><div class="chips"><span class="chip">SQL</span><span class="chip">pandas</span><span class="chip">scikit-learn</span><span class="chip">Excel</span><span class="chip">Power BI</span><span class="chip">Tableau</span><span class="chip">Data visualization</span></div></div><div class="group"><h3>Programming</h3><div class="chips"><span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">HTML</span><span class="chip">CSS</span></div></div><div class="group"><h3>AI &amp; computer vision</h3><div class="chips"><span class="chip">Machine Learning</span><span class="chip">OpenCV</span><span class="chip">AI fundamentals</span></div></div><div class="group"><h3>Development tools</h3><div class="chips"><span class="chip">Django</span><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">PostgreSQL</span><span class="chip">FastAPI</span></div></div></div></div></div></section>
